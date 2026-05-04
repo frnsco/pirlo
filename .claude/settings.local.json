@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node --check /Users/francescozaffino/Desktop/UWaterloo/Environments/CitationSkipper/extension/background/service-worker.js)",
+      "Bash(node --check /Users/francescozaffino/Desktop/UWaterloo/Environments/CitationSkipper/extension/content/editor-watcher.js)"
+    ]
+  }
+}

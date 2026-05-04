@@ -1,0 +1,122 @@
+Loaded 19 test cases.
+
+Window   Preproc   DocField            MRR    P@1    P@3    N
+-------------------------------------------------------------
+5        False     title             0.219  0.125  0.125   16
+5        False     title_abstract    0.226  0.105  0.158   19
+5        False     full_text         0.239  0.105  0.210   19
+5        True      title             0.388  0.200  0.500   10
+5        True      title_abstract    0.280  0.167  0.278   18
+5        True      full_text         0.309  0.158  0.316   19
+10       False     title             0.255  0.158  0.210   19
+10       False     title_abstract    0.247  0.105  0.263   19
+10       False     full_text         0.337  0.263  0.263   19
+10       True      title             0.270  0.067  0.333   15
+10       True      title_abstract    0.276  0.158  0.263   19
+10       True      full_text         0.330  0.210  0.316   19
+20       False     title             0.403  0.316  0.421   19
+20       False     title_abstract    0.369  0.210  0.474   19
+20       False     full_text         0.382  0.263  0.316   19
+20       True      title             0.342  0.210  0.368   19
+20       True      title_abstract    0.362  0.210  0.421   19
+20       True      full_text         0.404  0.263  0.474   19
+50       False     title             0.445  0.263  0.579   19
+50       False     title_abstract    0.440  0.263  0.474   19
+50       False     full_text         0.401  0.263  0.474   19
+50       True      title             0.462  0.316  0.526   19
+50       True      title_abstract    0.392  0.158  0.526   19
+50       True      full_text         0.488  0.316  0.579   19
+All      False     title             0.436  0.263  0.579   19
+All      False     title_abstract    0.432  0.263  0.474   19
+All      False     full_text         0.395  0.263  0.421   19
+All      True      title             0.462  0.316  0.526   19
+All      True      title_abstract    0.386  0.158  0.526   19
+All      True      full_text         0.485  0.316  0.579   19
+
+✓ Saved results.csv
+
+── Sample Failure Cases ──────────────────────────
+
+  Paper: Attention Is All You Need
+  Context: ...rm memory and gated recurrent neural networks in particular, have been firmly es
+  True:      Long Short-Term Memory-Networks for Machine Reading
+  Predicted: Exploring the Limits of Language Modeling
+  Rank: 9 / 20
+
+  Paper: Attention Is All You Need
+  Context: ...s required to relate signals from two arbitrary input or output positions grows 
+  True:      Convolutional Sequence to Sequence Learning
+  Predicted: Learning accurate, compact, and interpretable tree annotation
+  Rank: 18 / 20
+
+  Paper: Attention Is All You Need
+  Context: ...positional embeddings instead. We found that the two versions produced nearly id
+  True:      Effective Approaches to Attention-based Neural Machine Translation
+  Predicted: Effective self-training for parsing
+  Rank: 6 / 20
+
+  Paper: Deep Residual Learning for Image Recognition
+  Context: ...on right after each convolution and before activation, following the approach of
+  True:      Batch Normalization: Accelerating Deep Network Training by Reducing Internal Cov
+  Predicted: On the Number of Linear Regions of Deep Neural Networks
+  Rank: 16 / 45
+
+  Paper: Dropout: A Simple Way to Prevent Neural Networks from Overfitting
+  Context: ...zing a neural network by adding noise to its hidden units. This is related to wo
+  True:      Extracting and composing robust features with denoising autoencoders
+  Predicted: On the stability of inverse problems
+  Rank: 19 / 34
+
+  Paper: Dropout: A Simple Way to Prevent Neural Networks from Overfitting
+  Context: ...fying objects in natural images using the CIFAR-10 and CIFAR-100 datasets. Data 
+  True:      Maxout Networks
+  Predicted: Stochastic Pooling for Regularization of Deep Convolutional Neural Networks We i
+  Rank: 12 / 34
+
+  Paper: Sequence to Sequence Learning with Neural Networks
+  Context: ...k by Kalchbrenner and Blunsom who were the first to map the input sentence into 
+  True:      Recurrent Continuous Translation Models
+  Predicted: Recurrent neural network based language model A new recurrent neural network bas
+  Rank: 15 / 26
+
+  Paper: Playing Atari with Deep Reinforcement Learning
+  Context: ...tly shown impressive results on image classification tasks. The key insight is t
+  True:      ImageNet classification with deep convolutional neural networks
+  Predicted: neuroevolut approach gener atari game play
+  Rank: 25 / 28
+
+  Paper: Very Deep Convolutional Networks (VGGNet)
+  Context: ...yers are first converted to convolutional layers. The resulting fully-convolutio
+  True:      Fully Convolutional Networks for Semantic Segmentation
+  Predicted: pascal visual object class challeng retrospect
+  Rank: 23 / 27
+
+  Paper: Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks
+  Context: ...image convolutional features with the detection network, thus enabling nearly co
+  True:      Fully convolutional networks for semantic segmentation
+  Predicted: deep neural network object detect
+  Rank: 17 / 20
+
+  Paper: Attention Is All You Need
+  Context: ... function, we found it beneficial to linearly project the queries, keys and valu
+  True:      Effective Approaches to Attention-based Neural Machine Translation
+  Predicted: deep residu learn imag recognit deeper neural network difficult train present re
+  Rank: 6 / 20
+
+  Paper: Sequence to Sequence Learning with Neural Networks
+  Context: ... models that have achieved excellent performance on difficult learning tasks. Al
+  True:      Long Short-Term Memory
+  Predicted: connectionist tempor classif mani realworld sequenc learn task requir predict se
+  Rank: 15 / 26
+
+  Paper: Playing Atari with Deep Reinforcement Learning
+  Context: ...e shown that storing the agent's data in a replay memory and then uniformly samp
+  True:      Neural Fitted Q Iteration – First Experiences with a Data Efficient Neural Reinf
+  Predicted: Prioritized Sweeping: Reinforcement Learning with Less Data and Less Time Machin
+  Rank: 25 / 28
+
+  Paper: U-Net: Convolutional Networks for Biomedical Image Segmentation
+  Context: ...vailable labeled data and still get good generalization, we use excessive data a
+  True:      Deep Neural Networks Segment Neuronal Membranes in Electron Microscopy Images
+  Predicted: discrimin unsupervis featur learn convolut neural network current method train c
+  Rank: 10 / 12

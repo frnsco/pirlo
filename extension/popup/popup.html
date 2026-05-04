@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CitationSkipper</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 340px;
+      background: #1e1e2e;
+      color: #cdd6f4;
+      font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+      font-size: 13px;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid #313244;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #cdd6f4;
+      letter-spacing: -0.3px;
+    }
+
+    .subtitle {
+      font-size: 10px;
+      color: #6c7086;
+      margin-top: 1px;
+    }
+
+    /* ── Toggle ── */
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toggle-label {
+      font-size: 11px;
+      color: #6c7086;
+    }
+
+    .toggle {
+      position: relative;
+      width: 34px;
+      height: 18px;
+    }
+
+    .toggle input { display: none; }
+
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      background: #313244;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      background: #6c7086;
+      border-radius: 50%;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .toggle input:checked + .toggle-track {
+      background: #313244;
+    }
+
+    .toggle input:checked + .toggle-track::after {
+      transform: translateX(16px);
+      background: #a6e3a1;
+    }
+
+    /* ── Stats bar ── */
+    .stats {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid #313244;
+    }
+
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 10px 4px;
+      border-right: 1px solid #313244;
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: #89b4fa;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 9px;
+      color: #6c7086;
+      margin-top: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Paper list ── */
+    .section-title {
+      padding: 8px 14px 6px;
+      font-size: 10px;
+      color: #6c7086;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid #313244;
+    }
+
+    .paper-list {
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .paper-list::-webkit-scrollbar { width: 4px; }
+    .paper-list::-webkit-scrollbar-track { background: transparent; }
+    .paper-list::-webkit-scrollbar-thumb { background: #313244; border-radius: 2px; }
+
+    .paper-item {
+      padding: 9px 14px;
+      border-bottom: 1px solid #181825;
+      cursor: default;
+    }
+
+    .paper-item:hover { background: #252535; }
+
+    .paper-cite {
+      font-size: 11px;
+      color: #89b4fa;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .paper-title {
+      font-size: 11px;
+      color: #cdd6f4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .paper-meta {
+      font-size: 10px;
+      color: #6c7086;
+      margin-top: 2px;
+    }
+
+    .paper-age {
+      float: right;
+      font-size: 10px;
+      color: #45475a;
+    }
+
+    .empty-state {
+      padding: 28px 14px;
+      text-align: center;
+      color: #45475a;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .empty-icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      padding: 8px 14px;
+      border-top: 1px solid #313244;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-hint {
+      font-size: 10px;
+      color: #45475a;
+    }
+
+    .clear-btn {
+      background: none;
+      border: 1px solid #313244;
+      color: #6c7086;
+      font-family: inherit;
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .clear-btn:hover {
+      color: #f38ba8;
+      border-color: #f38ba8;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #a6e3a1;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .status-dot.off { background: #45475a; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <span class="logo">📎</span>
+      <div>
+        <div class="title">CitationSkipper</div>
+        <div class="subtitle" id="status-text">
+          <span class="status-dot" id="status-dot"></span>active
+        </div>
+      </div>
+    </div>
+    <div class="toggle-wrap">
+      <span class="toggle-label" id="toggle-label">on</span>
+      <label class="toggle">
+        <input type="checkbox" id="enabled-toggle" checked>
+        <span class="toggle-track"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Stats bar -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num" id="stat-cached">0</div>
+      <div class="stat-label">cached</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="stat-inserted">0</div>
+      <div class="stat-label">inserted</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="stat-sites">0</div>
+      <div class="stat-label">sites</div>
+    </div>
+  </div>
+
+  <!-- Tab bar -->
+  <div style="display:flex; border-bottom:1px solid #313244;">
+    <button class="tab-btn active" id="tab-cached" data-tab="cached" style="flex:1;padding:7px 0;background:none;border:none;border-bottom:2px solid #89b4fa;color:#89b4fa;font-family:inherit;font-size:11px;cursor:pointer;letter-spacing:.3px;">CACHED</button>
+    <button class="tab-btn" id="tab-refs" data-tab="refs" style="flex:1;padding:7px 0;background:none;border:none;border-bottom:2px solid transparent;color:#6c7086;font-family:inherit;font-size:11px;cursor:pointer;letter-spacing:.3px;">REFERENCES <span id="ref-badge"></span></button>
+  </div>
+
+  <!-- Paper list -->
+  <div id="pane-cached">
+  <div class="paper-list" id="paper-list">
+    <div class="empty-state">
+      <div class="empty-icon">📄</div>
+      No papers cached yet.<br>
+      Visit arXiv, Semantic Scholar,<br>or ACM to start building your library.
+    </div>
+  </div>
+
+  </div><!-- /pane-cached -->
+
+  <!-- References pane -->
+  <div id="pane-refs" style="display:none;">
+    <div class="paper-list" id="ref-list" style="max-height:280px"></div>
+    <div style="padding:8px 14px; border-top:1px solid #313244; display:flex; gap:8px; justify-content:flex-end;">
+      <button class="clear-btn" id="ref-insert-btn" style="color:#a6e3a1;border-color:#a6e3a1;">insert into doc</button>
+      <button class="clear-btn" id="ref-copy-btn" style="color:#89b4fa;border-color:#89b4fa;">copy text</button>
+      <button class="clear-btn" id="ref-clear-btn">clear</button>
+    </div>
+  </div>
+
+  <!-- Import panel -->
+  <div id="import-panel" style="display:none; padding: 10px 14px; border-top: 1px solid #313244; background: #181825;">
+    <div style="font-size:10px; color:#6c7086; margin-bottom:6px; text-transform:uppercase; letter-spacing:.5px;">paste .bib content</div>
+    <textarea id="import-area" spellcheck="false" placeholder="@article{Vaswani2017,&#10;  author = {Vaswani, Ashish and ...},&#10;  title  = {Attention Is All You Need},&#10;  year   = {2017}&#10;}" style="
+      width: 100%;
+      height: 110px;
+      background: #1e1e2e;
+      color: #cdd6f4;
+      border: 1px solid #45475a;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 11px;
+      padding: 6px 8px;
+      resize: vertical;
+      box-sizing: border-box;
+    "></textarea>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+      <span id="import-msg" style="font-size:10px; color:#a6e3a1;"></span>
+      <button id="import-do" style="
+        background: #313244; border: 1px solid #45475a; color: #cdd6f4;
+        font-family: monospace; font-size: 11px; padding: 4px 12px;
+        border-radius: 4px; cursor: pointer;">import</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <button class="clear-btn" id="import-btn" style="color:#89b4fa; border-color:#89b4fa;">+ import .bib</button>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <span class="footer-hint">press <b>(</b> to cite</span>
+      <button class="clear-btn" id="clear-btn">clear</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
